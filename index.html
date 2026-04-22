@@ -1,0 +1,177 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>for sayi</title>
+
+<style>
+body {
+  margin: 0;
+  height: 100vh;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+
+  font-family: Georgia, serif;
+
+  background: linear-gradient(180deg, #fffaf2, #f3e7d3);
+  color: #3d2f28;
+  overflow: hidden;
+}
+
+.sticker {
+  position: absolute;
+  font-size: 18px;
+  opacity: 0.7;
+  animation: float 10s linear infinite;
+  user-select: none;
+}
+
+@keyframes float {
+  from {transform: translateY(-10vh) rotate(0deg);}
+  to {transform: translateY(110vh) rotate(360deg);}
+}
+
+.card {
+  width: 380px;
+  padding: 24px;
+  text-align: center;
+
+  background: #fffdf7;
+  border-radius: 18px;
+
+  border: 2px solid #e7d8c2;
+
+  box-shadow: 0 20px 40px rgba(90, 70, 50, 0.18);
+
+  animation: pop 0.8s ease;
+}
+
+@keyframes pop {
+  0% {transform: scale(0.85); opacity: 0;}
+  100% {transform: scale(1); opacity: 1;}
+}
+
+#page2 {
+  display: none;
+}
+
+.scroll {
+  max-height: 55vh;
+  overflow-y: auto;
+
+  padding: 18px;
+
+  background: #fffaf3;
+  border-radius: 14px;
+
+  border: 1px solid #e8d8c5;
+
+  text-align: left;
+  line-height: 1.9;
+  font-size: 14px;
+  white-space: pre-wrap;
+
+  box-shadow: inset 0 0 10px rgba(150,120,90,0.08);
+}
+
+button {
+  margin-top: 16px;
+  padding: 10px 18px;
+
+  border-radius: 25px;
+  border: none;
+
+  background: #f0e0c8;
+  color: #3d2f28;
+
+  cursor: pointer;
+
+  box-shadow: 0 6px 14px rgba(120,100,80,0.15);
+}
+
+.cursor {
+  display: inline-block;
+  width: 2px;
+  background: #3d2f28;
+  animation: blink 0.8s infinite;
+}
+
+@keyframes blink {
+  50% {opacity: 0;}
+}
+
+h2 {
+  font-size: 20px;
+}
+</style>
+</head>
+
+<body>
+
+<script>
+const stickers = ["🤍","🧸","🍪","☕","🌿","✨"];
+
+for (let i = 0; i < 40; i++) {
+  let s = document.createElement("div");
+  s.className = "sticker";
+  s.innerText = stickers[Math.floor(Math.random() * stickers.length)];
+
+  s.style.left = Math.random() * window.innerWidth + "px";
+  s.style.top = Math.random() * window.innerHeight + "px";
+  s.style.animationDuration = (Math.random() * 8 + 5) + "s";
+
+  document.body.appendChild(s);
+}
+</script>
+
+<!-- PAGE 1 -->
+<div class="card" id="page1">
+  <h2>💌 for sayi</h2>
+  <p>i have something for you</p>
+  <button onclick="openLetter()">open it</button>
+</div>
+
+<!-- PAGE 2 -->
+<div class="card" id="page2">
+  <h2>🤍 for sayi</h2>
+
+  <div class="scroll">
+    <span id="text"></span><span class="cursor"></span>
+  </div>
+</div>
+
+<script>
+
+function openLetter() {
+  document.getElementById("page1").style.display = "none";
+  document.getElementById("page2").style.display = "block";
+  typeWriter();
+}
+
+/* TEKS ASLI (100% TIDAK DIUBAH SAMA SEKALI) */
+let fullText = `hayii sayanggku cantikku cintaku pacarku 🤍
+
+aku harap kamu selalu semangat yaa jalanin hari-hari kamu, entah itu kerjaan, tugas, atau masalah dari sisi mana pun di hidup kamu. aku tau hidup kadang capek banget buyy, tapi aku mau kamu selalu inget kalau aku ada di sini buat kamu :(((
+
+aku bakal selalu support bebe, semaksimal mungkin aku bantu sebisa aku yaaa?? aku gamau kamu ngerasa kesusahan sendirian atau kesepian yaa sayanggg selama ada aku dan kamu nggak perlu ngelewatin semuanya sendirian, ada aku yang selalu mau jadi tempat kamu pulang 
+
+aku juga mau kamu tau, aku mau tetap ada di hidup kamu selama kamu izinin, sampai kapanpun itu entah nanti kamu nemuin hal baru, tujuan baru, atau bahkan seseorang yang bikin kamu lebih bahagia (jujur aku berharap itu tetap aku hehhehe)
+
+aku cuma pengen kita terus tumbuh bareng ya sayang, jadi lebih baik dari hari ke hari, belajar satu sama lain, dan saling ngertiii dan semoga dengan aku di hidup kamu, kamu nggak ngerasa terbebani atau sedih terus yaaaa sayii
+
+aku harap kebahagiaan selalu dateng ke kamu, nempel terus di kamu, cantikkk 🤍`;
+
+let i = 0;
+function typeWriter() {
+  if (i < fullText.length) {
+    document.getElementById("text").innerHTML += fullText.charAt(i);
+    i++;
+    setTimeout(typeWriter, 15);
+  }
+}
+
+</script>
+
+</body>
+</html>
